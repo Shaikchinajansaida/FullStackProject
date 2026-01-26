@@ -1,0 +1,30 @@
+<h1>{{ pg.name }}</h1>
+<p>{{ pg.address }}</p>
+
+
+<h3>Today's Menu</h3>
+{% if menu %}
+<p>Breakfast: {{ menu.breakfast }}</p>
+<p>Lunch: {{ menu.lunch }}</p>
+<p>Dinner: {{ menu.dinner }}</p>
+{% else %}
+<p>No menu uploaded</p>
+{% endif %}
+
+
+<h3>Give Rating</h3>
+<form method="post">{% csrf_token %}
+<input type="number" name="food" min="1" max="5" placeholder="Food Rating">
+<input type="number" name="hygiene" min="1" max="5" placeholder="Hygiene Rating">
+<textarea name="comment" placeholder="Comment"></textarea>
+<button>Submit</button>
+</form>
+
+
+<h3>Reviews</h3>
+{% for r in reviews %}
+<p>{{ r.user.username }} - ⭐{{ r.food_rating }} - {{ r.comment }}</p>
+{% endfor %}
+
+
+<a href="/complaint/{{ pg.id }}/">Raise Complaint</a>

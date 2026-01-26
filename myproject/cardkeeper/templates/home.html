@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PG Finder</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>PG Listings</h1>
+
+
+{% for pg in pgs %}
+<div class="card">
+<h2>{{ pg.name }}</h2>
+<p>Area: {{ pg.area }}</p>
+<p>Rent: ₹{{ pg.rent }}</p>
+<p>Rating: ⭐ {{ pg.avg_rating }}</p>
+<a href="/pg/{{ pg.id }}/">View</a>
+</div>
+{% endfor %}
+
+
+</body>
+</html>

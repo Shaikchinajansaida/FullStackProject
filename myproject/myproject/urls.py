@@ -16,9 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from cardkeeper.views import home
+from cardkeeper import views
+from django.contrib.auth import views as auth_views
+
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('testing/',home),
+path('admin/', admin.site.urls),
+path('', views.home, name='home'),
+path('register/', views.register, name='register'),
+path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
+path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+path('pg/<int:id>/', views.pg_detail, name='pg_detail'),
+path('complaint/<int:id>/', views.complaint, name='complaint'),
 ]
